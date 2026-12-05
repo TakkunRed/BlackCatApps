@@ -1,0 +1,11 @@
+{
+  "name": "tetra-stack",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "ブロックを積み上げてラインを消すオリジナルの落ち物パズル(PWA)",
+  "scripts": {
+    "dev": "npx --yes serve .",
+    "test": "node test/game.test.mjs"
+  }
+}

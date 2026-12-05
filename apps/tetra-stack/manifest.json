@@ -1,0 +1,17 @@
+{
+  "name": "TETRA STACK - 落ち物パズル",
+  "short_name": "TETRA STACK",
+  "description": "7種類のブロックを回転・移動させて積み上げ、横一列を揃えてラインを消すオリジナルの落ち物パズル。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0b0d",
+  "theme_color": "#05080a",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

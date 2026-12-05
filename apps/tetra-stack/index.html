@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#05080a" />
+<title>TETRA STACK</title>
+<meta name="description" content="7種類のブロックを回転・移動させて積み上げ、横一列を揃えてラインを消すオリジナルの落ち物パズル。ホールド・ネクスト表示・ゴーストピース・コンボ対応。" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<main class="stage">
+  <div class="cabinet">
+    <div class="hud">
+      <div class="hud-block">
+        <span class="hud-label">SCORE</span>
+        <span class="hud-val" id="scoreVal">0</span>
+      </div>
+      <div class="hud-block">
+        <span class="hud-label">BEST</span>
+        <span class="hud-val" id="bestVal">--</span>
+      </div>
+      <div class="hud-block">
+        <span class="hud-label">LV</span>
+        <span class="hud-val" id="levelVal">1</span>
+      </div>
+      <div class="hud-block">
+        <span class="hud-label">LINES</span>
+        <span class="hud-val" id="linesVal">0</span>
+      </div>
+    </div>
+
+    <div class="play-row">
+      <div class="side-panel">
+        <span class="side-label">HOLD</span>
+        <canvas id="holdCanvas" width="56" height="56"></canvas>
+      </div>
+
+      <div class="screen-wrap">
+        <canvas id="gameCanvas" aria-label="TETRA STACK game screen"></canvas>
+        <div class="overlay" id="overlay">
+          <div class="overlay-title" id="overlayTitle">TETRA STACK</div>
+          <div class="result-stats hidden" id="resultStats">
+            <div class="result-score-label">SCORE</div>
+            <div class="result-score-value" id="resultScoreVal">0</div>
+            <div class="result-best-badge">
+              <span class="result-best-label">BEST</span>
+              <span class="result-best-value" id="resultBestVal">--</span>
+            </div>
+          </div>
+          <div class="overlay-sub" id="overlaySub">タップしてスタート</div>
+        </div>
+      </div>
+
+      <div class="side-panel">
+        <span class="side-label">NEXT</span>
+        <canvas id="nextCanvas" width="56" height="56"></canvas>
+      </div>
+    </div>
+
+    <div class="touch-controls">
+      <button class="ctrl-btn rotate" id="btnRotate">⟲</button>
+      <div class="dpad">
+        <button class="ctrl-btn" id="btnLeft">◀</button>
+        <button class="ctrl-btn" id="btnDown">▼</button>
+        <button class="ctrl-btn" id="btnRight">▶</button>
+      </div>
+      <button class="ctrl-btn drop" id="btnDrop">⤓</button>
+    </div>
+
+    <div class="secondary-controls">
+      <button class="pill-btn" id="btnHold">HOLD</button>
+      <button class="pill-btn" id="btnPause">⏸ PAUSE</button>
+      <button class="pill-btn" id="btnSound">♪ SOUND</button>
+      <button class="pill-btn" id="btnInfo">？ 遊び方</button>
+    </div>
+  </div>
+</main>
+
+<div class="info-overlay hidden" id="infoOverlay">
+  <div class="info-dialog">
+    <div class="info-title">TETRA STACK の遊び方</div>
+    <div class="info-body">
+      <p>上から降ってくる7種類のブロック(テトロミノ)を、左右移動 <b>◀ ▶</b>・回転 <b>⟲</b>・ソフトドロップ <b>▼</b>・ハードドロップ <b>⤓</b> で操作して盤面に積み上げる。キーボードなら矢印キー、回転はZ/X、ハードドロップはスペースキーでも操作できる。</p>
+      <p>盤面の薄い輪郭だけのブロックは「ゴーストピース」。今のまま落とすとどこに着地するかを常に示している。</p>
+      <p>横一列がすべて埋まるとそのラインが消え、上のブロックが詰めて落ちてくる。同時に消すライン数が多いほど得点が跳ね上がり(1列・2列・3列・4列同時消し「TETRIS」の順に得点倍率が上がる)、ライン消去を途切れさせずに連続させるとコンボボーナスも加算される。</p>
+      <p><b>HOLD</b>ボタン(キーボードはC、または盤面を上にスワイプ)で今のブロックを脇に預けて、代わりに控えていたブロックを出せる。1個ブロックを置くまで、ホールドは1回しか使えない。</p>
+      <p>10ライン消すごとにレベルが上がり、ブロックの落下速度がどんどん速くなる。新しいブロックが盤面の上部に置き場所なく重なってしまったら GAME OVER。自己最高スコアは端末に保存され、次回も表示される。</p>
+      <p>⏸ PAUSEボタン(キーボードはP)でいつでも一時停止/再開できる。</p>
+    </div>
+    <button class="pill-btn info-close" id="btnInfoClose">とじる</button>
+  </div>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

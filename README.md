@@ -19,6 +19,7 @@
 | [BRICK BLITZ](apps/breakout/) | 1976年の古典的なブロック崩しへのオマージュ(詳細は各READMEを参照) |
 | [GALAXY SIEGE](apps/space-invaders/) | 1978年の古典的な固定画面シューティングへのオマージュ(詳細は各READMEを参照) |
 | [電卓インベーダー](apps/calculator-invader/) | CASIO「ゲーム電卓 SL-880」へのオマージュ。電卓UIに載せた数字撃墜シューティング(詳細は各READMEを参照) |
+| [TETRA STACK](apps/tetra-stack/) | 古典的な落ち物ブロックパズルへのオマージュ。ホールド・ネクスト表示・ゴーストピース対応(詳細は各READMEを参照) |
 
 今後も `apps/` 配下にアプリを追加していく予定です。
 
