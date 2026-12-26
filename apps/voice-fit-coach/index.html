@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#0b0c0e" />
+<title>VOICE FIT COACH</title>
+<meta name="description" content="運動を選ぶと、フォームの説明と秒数・回数のカウントを日本語音声でサポートするオリジナルの運動コーチアプリ。" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <button class="icon-btn" id="btnBack" aria-label="戻る">←</button>
+    <div class="topbar-title" id="topbarTitle">VOICE FIT COACH</div>
+    <button class="icon-btn" id="btnVoiceToggle" aria-label="音声のオン・オフ">🔊</button>
+    <button class="icon-btn" id="btnVoiceSettings" aria-label="音声の設定">⚙</button>
+  </header>
+
+  <!-- 種目一覧 -->
+  <section class="screen" id="screenList">
+    <p class="lead">運動を選ぶと、フォームの説明と秒数・回数のカウントを日本語音声でサポートします。イヤホン推奨、音量をオンにしてください。</p>
+    <div class="exercise-grid" id="exerciseGrid"></div>
+  </section>
+
+  <!-- 種目詳細・設定 -->
+  <section class="screen hidden" id="screenDetail">
+    <div class="detail-head">
+      <div class="icon" id="detailIcon"></div>
+      <div>
+        <div class="title" id="detailTitle"></div>
+        <span class="tag" id="detailTag"></span>
+      </div>
+    </div>
+    <div class="pose-card pose-card-detail">
+      <img id="detailPose" alt="" />
+    </div>
+    <p class="detail-desc" id="detailDesc"></p>
+    <p class="detail-note hidden" id="detailNote"></p>
+
+    <div class="settings-group">
+      <div class="setting-row">
+        <span class="label">セット数</span>
+        <div class="stepper">
+          <button type="button" data-step="sets" data-dir="-1">−</button>
+          <span class="value" id="valSets"></span>
+          <button type="button" data-step="sets" data-dir="1">＋</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <span class="label" id="labelMain"></span>
+        <div class="stepper">
+          <button type="button" data-step="main" data-dir="-1">−</button>
+          <span class="value" id="valMain"></span>
+          <button type="button" data-step="main" data-dir="1">＋</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <span class="label">休憩</span>
+        <div class="stepper">
+          <button type="button" data-step="rest" data-dir="-1">−</button>
+          <span class="value" id="valRest"></span>
+          <button type="button" data-step="rest" data-dir="1">＋</button>
+        </div>
+      </div>
+      <div class="setting-row hidden" id="rowTempo">
+        <span class="label">テンポ</span>
+        <div class="tempo-toggle" id="tempoToggle">
+          <button type="button" data-tempo="slow">ゆっくり</button>
+          <button type="button" data-tempo="normal">ふつう</button>
+          <button type="button" data-tempo="fast">はやい</button>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-primary" id="btnStart">スタート</button>
+  </section>
+
+  <!-- 運動中 -->
+  <section class="screen session-screen hidden" id="screenSession">
+    <div class="session-exercise" id="sessionExerciseName"></div>
+    <div class="session-set" id="sessionSetLabel"></div>
+
+    <div class="phase-label" id="phaseLabel" data-phase="ready"></div>
+
+    <div class="ring-wrap">
+      <svg viewBox="0 0 240 240">
+        <circle class="ring-track" cx="120" cy="120" r="104"></circle>
+        <circle class="ring-fill" id="ringFill" cx="120" cy="120" r="104"></circle>
+      </svg>
+      <div class="ring-center">
+        <div class="ring-number" id="ringNumber">–</div>
+        <div class="ring-sub" id="ringSub"></div>
+      </div>
+      <img class="pose-thumb" id="sessionPoseThumb" alt="姿勢の見本" />
+    </div>
+
+    <p class="next-hint" id="nextHint"></p>
+    <p class="prep-cue hidden" id="prepCue"></p>
+
+    <div class="session-controls">
+      <button type="button" class="btn-skip hidden" id="btnSkipCue">音声をスキップ</button>
+      <button type="button" id="btnPause">一時停止</button>
+      <button type="button" class="btn-stop" id="btnStop">中断</button>
+    </div>
+  </section>
+
+  <!-- 完了画面 -->
+  <section class="screen done-screen hidden" id="screenDone">
+    <div class="done-emoji">🐾</div>
+    <div class="done-title">お疲れ様でした!</div>
+    <div class="done-stats">
+      <div class="done-stat">
+        <div class="n" id="doneSets"></div>
+        <div class="l">セット完了</div>
+      </div>
+      <div class="done-stat">
+        <div class="n" id="doneMain"></div>
+        <div class="l" id="doneMainLabel"></div>
+      </div>
+    </div>
+    <div class="done-actions">
+      <button class="btn-primary" id="btnRestart">もう一度</button>
+      <button type="button" id="btnBackToList">一覧に戻る</button>
+    </div>
+  </section>
+</div>
+
+<div class="toast hidden" id="unsupportedToast">この端末は音声読み上げに対応していないため、画面表示でサポートします。</div>
+
+<div class="modal-overlay hidden" id="voiceSettingsOverlay">
+  <div class="modal-dialog">
+    <div class="modal-title">音声設定</div>
+
+    <div class="setting-row">
+      <span class="label">音声ガイド</span>
+      <button type="button" class="switch" id="switchVoiceEnabled" role="switch"></button>
+    </div>
+
+    <div class="setting-row setting-row-select">
+      <span class="label">声の種類</span>
+      <select id="voiceSelect"></select>
+    </div>
+
+    <div class="setting-row">
+      <span class="label">速さ</span>
+      <div class="tempo-toggle" id="rateToggle">
+        <button type="button" data-rate="0.75">ゆっくり</button>
+        <button type="button" data-rate="1">ふつう</button>
+        <button type="button" data-rate="1.25">はやい</button>
+        <button type="button" data-rate="1.5">とてもはやい</button>
+      </div>
+    </div>
+
+    <button type="button" class="btn-ghost" id="btnPreviewVoice">試しに聞く</button>
+
+    <div class="modal-title modal-title-sub">BGM</div>
+
+    <div class="setting-row">
+      <span class="label">運動中にBGMを流す</span>
+      <button type="button" class="switch" id="switchBgmEnabled" role="switch"></button>
+    </div>
+
+    <div class="setting-row">
+      <span class="label">BGMの音量</span>
+      <input type="range" id="bgmVolume" min="0" max="100" step="10" />
+    </div>
+
+    <button type="button" class="btn-primary modal-close" id="btnCloseVoiceSettings">閉じる</button>
+  </div>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

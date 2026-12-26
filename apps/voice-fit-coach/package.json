@@ -1,0 +1,11 @@
+{
+  "name": "voice-fit-coach",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "運動を選ぶと、フォームの説明と秒数・回数のカウントを日本語音声でサポートするオリジナルの運動コーチアプリ(PWA)",
+  "scripts": {
+    "dev": "npx --yes serve .",
+    "test": "node test/workout.test.mjs"
+  }
+}

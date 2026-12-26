@@ -1,0 +1,17 @@
+{
+  "name": "VOICE FIT COACH - 音声運動コーチ",
+  "short_name": "VOICE FIT",
+  "description": "運動を選ぶと、フォームの説明と秒数・回数のカウントを日本語音声でサポートするオリジナルの運動コーチアプリ。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0c0e",
+  "theme_color": "#0b0c0e",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
