@@ -23,6 +23,13 @@ const MID_ENCOURAGEMENTS = [
   'いいペースです!',
 ];
 const REST_START_PHRASES = ['休憩しましょう', '少し休みましょう', 'ひと息入れましょう', 'ここで休憩です'];
+const REST_MID_PHRASES = [
+  '肩の力を抜いて、リラックス',
+  '水分補給も忘れずに',
+  '深呼吸してリセットしましょう',
+  'もうすぐ次のセットです',
+  'いいペースですよ',
+];
 
 const _lastPhrase = {};
 function pickPhrase(pool, key) {
@@ -374,6 +381,8 @@ function handleEvents(events) {
         if (ev.remaining >= 1 && ev.remaining <= 3) {
           voice.speak(String(ev.remaining), { interrupt: true, rate: 1.1 });
           buzz(15);
+        } else if (ev.duration >= 15 && ev.remaining === Math.ceil(ev.duration / 2)) {
+          voice.speak(pickPhrase(REST_MID_PHRASES, 'restMid'), {});
         }
         break;
       case 'setComplete':
