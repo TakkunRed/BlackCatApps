@@ -7,6 +7,31 @@ window.__vfcDebug = { voice, bgm }; // devtoolsから状態確認する用(操�
 
 const TEMPO_MULTIPLIER = { slow: 1.3, normal: 1, fast: 0.75 };
 
+// ===== 応援・掛け声のバリエーション =====
+const MID_ENCOURAGEMENTS = [
+  'いいですね、その調子!',
+  'ナイスファイト!',
+  'あと少し、頑張りましょう',
+  'いい感じです!',
+  'その調子で続けましょう',
+  'もうひと踏ん張り!',
+  '素晴らしい、そのまま継続!',
+  '呼吸を忘れずに!',
+  'フォーム、きれいですよ',
+  'あきらめずいきましょう',
+  '順調です、続けましょう',
+  'いいペースです!',
+];
+const REST_START_PHRASES = ['休憩しましょう', '少し休みましょう', 'ひと息入れましょう', 'ここで休憩です'];
+
+const _lastPhrase = {};
+function pickPhrase(pool, key) {
+  const candidates = pool.length > 1 ? pool.filter((p) => p !== _lastPhrase[key]) : pool;
+  const choice = candidates[Math.floor(Math.random() * candidates.length)];
+  _lastPhrase[key] = choice;
+  return choice;
+}
+
 const BOUNDS = {
   sets: { min: 1, max: 6, step: 1 },
   durationSec: { min: 10, max: 90, step: 5 },
@@ -318,20 +343,32 @@ function handleEvents(events) {
           voice.speak(msg, { rate: 1.05 });
           buzz(60);
         } else if (ev.phase === 'rest') {
-          voice.speak('休憩しましょう', {});
+          voice.speak(pickPhrase(REST_START_PHRASES, 'rest'), {});
         }
         break;
       case 'workTick':
         if (ev.remaining >= 1 && ev.remaining <= 5) {
           voice.speak(String(ev.remaining), { interrupt: true, rate: 1.1 });
           buzz(15);
-        } else if (ev.duration > 10 && ev.remaining === Math.ceil(ev.duration / 2) && ev.remaining > 5) {
-          voice.speak('半分です、がんばりましょう', {});
+        } else if (
+          ev.duration > 10
+          && ev.remaining > 5
+          && (ev.remaining === Math.ceil(ev.duration / 3) || ev.remaining === Math.ceil((ev.duration * 2) / 3))
+        ) {
+          voice.speak(pickPhrase(MID_ENCOURAGEMENTS, 'mid'), {});
         }
         break;
       case 'repTick':
         voice.speak(String(ev.rep), { interrupt: true, rate: 1.1 });
         buzz(25);
+        if (
+          ev.target >= 8
+          && ev.rep >= 2
+          && ev.rep < ev.target
+          && (ev.rep === Math.round(ev.target / 3) || ev.rep === Math.round((ev.target * 2) / 3))
+        ) {
+          voice.speak(pickPhrase(MID_ENCOURAGEMENTS, 'mid'), {});
+        }
         break;
       case 'restTick':
         if (ev.remaining >= 1 && ev.remaining <= 3) {
